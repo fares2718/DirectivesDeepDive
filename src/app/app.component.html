@@ -1,0 +1,21 @@
+<main>
+  <app-learning-resources />
+
+  <hr />
+
+  <app-auth />
+
+  <!--@if(isAdmin()){
+  <p>Only admin can see!</p>
+}-->
+  <!--<ng-template appAuth="admin">
+    <p>Only admin can see!</p>
+  </ng-template>-->
+  <p *appAuth="'admin'" class="protected-content admin">Only admin can see!</p>
+  <p *appAuth="'user'" class="protected-content unauthenticated">
+    Only Reguler users can see!
+  </p>
+  <p *appAuth="'guest'" class="protected-content authenticated">
+    Only Guest users can see!
+  </p>
+</main>
